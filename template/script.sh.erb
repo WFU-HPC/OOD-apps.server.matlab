@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+# print out every command
+set -x
+
+# Set working directory to home directory
+cd "<%= working_dir.to_s %>"
+
+# Benchmark info
+echo "TIMING - Starting main script at: $(date)"
+
+################################################################################
+# Environment Modules
+################################################################################
+
+# make sure module command is available
+. /usr/share/Modules/init/bash
+
+# Purge the module environment to avoid conflicts
+module purge
+
+# load pre-defined versions from the list
+module load apps/python/3.11.8
+module load <%= context.version %>
+
+# enable extra modules if specified
+module load <%= extra_mods.to_s %>
+
+################################################################################
+################################################################################
+#
+# Start program
+#
+
+# environment variables
+export MWI_LOG_LEVEL="INFO"
+export MWI_APP_PORT="$port"
+export MWI_APP_HOST="0.0.0.0"
+export MWI_ENABLE_TOKEN_AUTH="True"
+export MWI_AUTH_TOKEN="$password"
+export MWI_SHUTDOWN_ON_IDLE_TIMEOUT=360
+export TMPDIR="/scratch/${SLURM_JOB_ID}"
+
+# start server
+matlab-proxy-app

@@ -1,0 +1,17 @@
+---
+name: MATLAB
+category: Interactive Apps
+subcategory: "01. Math and Statistics"
+role: batch_connect
+description: |
+  This app will launch a [MATLAB] GUI on the [DEAC cluster]. You will be able
+  to interact with the MATLAB server directly in your browser.
+
+  [MATLAB]: https://www.mathworks.com/products/matlab.html
+  [DEAC cluster]: https://is.wfu.edu/high-performance-computing/
+metadata:
+  field_of_science:
+    - "physics"
+  class_phy262: "PHY262"
+tile:
+  sub_caption: ""
